@@ -70,9 +70,12 @@ export default function ContactPage() {
                       Phone
                     </h3>
 
-                    <p className="text-gray-600 mt-1">
-                      +254 XXX XXX XXX
-                    </p>
+                    <a
+                  href="tel:+254729340481"
+                   className="text-gray-600 mt-1 inline-block hover:text-[#B08D20] transition"
+         >
+                   +254 729 340 481
+                    </a>
                   </div>
                 </div>
 
@@ -84,9 +87,12 @@ export default function ContactPage() {
                       Email
                     </h3>
 
-                    <p className="text-gray-600 mt-1">
-                      info@terrabuild.co.ke
-                    </p>
+                    <a
+  href="mailto:info@terrabuild.co.ke"
+  className="text-gray-600 mt-1 inline-block hover:text-[#B08D20] transition"
+>
+  info@terrabuild.co.ke
+</a>
                   </div>
                 </div>
 
@@ -94,7 +100,7 @@ export default function ContactPage() {
 
               {/* WhatsApp */}
               <a
-                href="https://wa.me/254700000000"
+                href="https://wa.me/254729340481"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 mt-10 bg-green-600 text-white px-6 py-4 rounded-lg font-semibold hover:bg-green-700 transition"

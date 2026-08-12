@@ -1,79 +1,74 @@
+import Link from "next/link";
+
+const projects = [
+  {
+    title: "Residential Development",
+    description:
+      "Modern residential construction focused on quality, functionality, and lasting value.",
+  },
+  {
+    title: "Commercial Development",
+    description:
+      "Professional commercial construction solutions designed around business needs.",
+  },
+  {
+    title: "Civil Infrastructure",
+    description:
+      "Civil engineering works supporting reliable infrastructure and community development.",
+  },
+];
+
 export default function Projects() {
   return (
-    <section className="bg-[#0B2235] py-24 px-6">
+    <section
+      id="projects"
+      className="bg-[#081B29] py-24 px-6"
+    >
       <div className="max-w-7xl mx-auto">
 
-        <h2 className="text-5xl font-bold text-center text-[#D4AF37]">
-          Featured Projects
-        </h2>
+        <div className="text-center max-w-3xl mx-auto">
+          <p className="text-[#D4AF37] uppercase tracking-[0.25em] font-semibold">
+            Our Work
+          </p>
 
-        <p className="text-center text-gray-400 mt-4 max-w-3xl mx-auto">
-          Discover some of our recent construction and engineering projects
-          delivered with excellence across Kenya.
-        </p>
+          <h2 className="mt-3 text-4xl md:text-5xl font-bold">
+            Featured Projects
+          </h2>
 
-        <div className="grid md:grid-cols-3 gap-8 mt-16">
+          <p className="mt-5 text-gray-400 leading-8">
+            A preview of the types of projects Terrabuild is positioned to
+            deliver across residential, commercial, and civil works.
+          </p>
+        </div>
 
-          {/* Project 1 */}
-          <div className="bg-[#10293C] rounded-2xl overflow-hidden shadow-lg hover:scale-105 transition duration-300">
-            <img
-              src="/project1.jpg"
-              alt="Residential Project"
-              className="w-full h-64 object-cover"
-            />
+        <div className="grid md:grid-cols-3 gap-8 mt-14">
+          {projects.map((project) => (
+            <article
+              key={project.title}
+              className="bg-[#10293C] rounded-2xl p-8 shadow-lg hover:-translate-y-2 transition duration-300"
+            >
+              <p className="text-[#D4AF37] text-sm font-semibold uppercase tracking-wide">
+                Terrabuild
+              </p>
 
-            <div className="p-6">
-              <h3 className="text-2xl font-bold text-[#D4AF37]">
-                Residential Homes
+              <h3 className="mt-4 text-2xl font-bold">
+                {project.title}
               </h3>
 
-              <p className="text-gray-400 mt-3">
-                Modern homes built with quality craftsmanship and attention
-                to detail.
+              <p className="mt-4 text-gray-400 leading-7">
+                {project.description}
               </p>
-            </div>
-          </div>
+            </article>
+          ))}
+        </div>
 
-          {/* Project 2 */}
-          <div className="bg-[#10293C] rounded-2xl overflow-hidden shadow-lg hover:scale-105 transition duration-300">
-            <img
-              src="/project2.jpg"
-              alt="Commercial Project"
-              className="w-full h-64 object-cover"
-            />
-
-            <div className="p-6">
-              <h3 className="text-2xl font-bold text-[#D4AF37]">
-                Commercial Buildings
-              </h3>
-
-              <p className="text-gray-400 mt-3">
-                Offices, shopping centres and business developments designed
-                for success.
-              </p>
-            </div>
-          </div>
-
-          {/* Project 3 */}
-          <div className="bg-[#10293C] rounded-2xl overflow-hidden shadow-lg hover:scale-105 transition duration-300">
-            <img
-              src="/project3.jpg"
-              alt="Infrastructure Project"
-              className="w-full h-64 object-cover"
-            />
-
-            <div className="p-6">
-              <h3 className="text-2xl font-bold text-[#D4AF37]">
-                Civil Engineering
-              </h3>
-
-              <p className="text-gray-400 mt-3">
-                Roads, drainage systems and infrastructure projects completed
-                to the highest standards.
-              </p>
-            </div>
-          </div>
-
+        <div className="text-center mt-12">
+          <Link
+            href="/projects"
+            className="inline-block border-2 border-[#D4AF37] text-[#D4AF37] px-7 py-3 rounded-lg font-semibold hover:bg-[#D4AF37] hover:text-[#081B29] transition"
+          >
+            Explore Projects
+          </Link>
         </div>
 
       </div>
