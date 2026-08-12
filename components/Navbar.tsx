@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
@@ -12,7 +13,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
 
         {/* Logo */}
-        <div className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-3">
           <Image
             src="/terrabuild-logo.png"
             alt="Terrabuild Logo"
@@ -30,21 +31,54 @@ export default function Navbar() {
               Building the Future. Together.
             </p>
           </div>
-        </div>
+        </Link>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex gap-8 text-white">
-          <li><a href="#" className="hover:text-[#D4AF37]">Home</a></li>
-          <li><a href="#about" className="hover:text-[#D4AF37]">About</a></li>
-          <li><a href="#services" className="hover:text-[#D4AF37]">Services</a></li>
-          <li><a href="#projects" className="hover:text-[#D4AF37]">Projects</a></li>
-          <li><a href="#contact" className="hover:text-[#D4AF37]">Contact</a></li>
+        <ul className="hidden md:flex gap-8 text-white font-medium">
+          <li>
+            <Link href="/" className="hover:text-[#D4AF37] transition">
+              Home
+            </Link>
+          </li>
+
+          <li>
+            <Link href="/about" className="hover:text-[#D4AF37] transition">
+              About Us
+            </Link>
+          </li>
+
+          <li>
+            <Link href="/services" className="hover:text-[#D4AF37] transition">
+              Services
+            </Link>
+          </li>
+
+          <li>
+            <Link href="/projects" className="hover:text-[#D4AF37] transition">
+              Projects
+            </Link>
+          </li>
+
+          <li>
+            <Link href="/careers" className="hover:text-[#D4AF37] transition">
+              Careers
+            </Link>
+          </li>
+
+          <li>
+            <Link href="/contact" className="hover:text-[#D4AF37] transition">
+              Contact
+            </Link>
+          </li>
         </ul>
 
-        {/* Desktop Button */}
-        <button className="hidden md:block bg-[#D4AF37] text-[#081B29] px-5 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition">
+        {/* Desktop Quote Button */}
+        <Link
+          href="/contact"
+          className="hidden md:block bg-[#D4AF37] text-[#081B29] px-5 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition"
+        >
           Request Quote
-        </button>
+        </Link>
 
         {/* Mobile Menu Button */}
         <button
@@ -66,39 +100,49 @@ export default function Navbar() {
           <ul className="flex flex-col items-center py-6 space-y-6 text-white">
 
             <li>
-              <a href="#" onClick={() => setMenuOpen(false)}>
+              <Link href="/" onClick={() => setMenuOpen(false)}>
                 Home
-              </a>
+              </Link>
             </li>
 
             <li>
-              <a href="#about" onClick={() => setMenuOpen(false)}>
-                About
-              </a>
+              <Link href="/about" onClick={() => setMenuOpen(false)}>
+                About Us
+              </Link>
             </li>
 
             <li>
-              <a href="#services" onClick={() => setMenuOpen(false)}>
+              <Link href="/services" onClick={() => setMenuOpen(false)}>
                 Services
-              </a>
+              </Link>
             </li>
 
             <li>
-              <a href="#projects" onClick={() => setMenuOpen(false)}>
+              <Link href="/projects" onClick={() => setMenuOpen(false)}>
                 Projects
-              </a>
+              </Link>
             </li>
 
             <li>
-              <a href="#contact" onClick={() => setMenuOpen(false)}>
+              <Link href="/careers" onClick={() => setMenuOpen(false)}>
+                Careers
+              </Link>
+            </li>
+
+            <li>
+              <Link href="/contact" onClick={() => setMenuOpen(false)}>
                 Contact
-              </a>
+              </Link>
             </li>
 
             <li>
-              <button className="bg-[#D4AF37] text-[#081B29] px-5 py-2 rounded-lg font-semibold">
+              <Link
+                href="/contact"
+                onClick={() => setMenuOpen(false)}
+                className="bg-[#D4AF37] text-[#081B29] px-5 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition"
+              >
                 Request Quote
-              </button>
+              </Link>
             </li>
 
           </ul>
